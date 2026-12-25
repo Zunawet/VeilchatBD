@@ -1,0 +1,32 @@
+{
+ "extends": "../tsconfig.json",
+ "compilerOptions": {
+  "types": [
+   "node"
+  ],
+  "noEmit": false,
+  "outDir": "/tmp/acct",
+  "rootDir": "..",
+  "module": "commonjs",
+  "moduleResolution": "node10",
+  "ignoreDeprecations": "6.0",
+  "customConditions": null,
+  "jsx": "react-jsx",
+  "allowImportingTsExtensions": false,
+  "verbatimModuleSyntax": false,
+  "isolatedModules": false,
+  "skipLibCheck": true,
+  "noCheck": true
+ },
+ "files": [
+  "groups.test.ts",
+  "calls.test.ts",
+  "crypto.test.ts",
+  "jwt.test.ts",
+  "accounts.test.ts",
+  "backup.test.ts",
+  "directory.test.ts",
+  "updater.test.ts"
+ ],
+ "exclude": []
+}

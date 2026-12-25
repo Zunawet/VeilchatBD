@@ -1,0 +1,18 @@
+import { generateKeyPairSync, createSign } from 'node:crypto';
+import { verifyRs256, type Jwk } from '../src/p2p/jwt';
+const { publicKey, privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+const jwk = { ...(publicKey.export({ format: 'jwk' }) as { n: string; e: string; kty: string }), kid: 'k1' } as Jwk;
+const b64u = (b: Buffer) => b.toString('base64url');
+const h = b64u(Buffer.from(JSON.stringify({ alg: 'RS256', kid: 'k1' })));
+const p = b64u(Buffer.from(JSON.stringify({ phone_number: '+442011112222', aud: 'proj' })));
+const sig = b64u(createSign('RSA-SHA256').update(`${h}.${p}`).sign(privateKey));
+const tok = `${h}.${p}.${sig}`;
+let fail = 0; const t = (n: string, c: boolean) => { if (!c) fail++; console.log(c ? 'PASS' : 'FAIL', n); };
+t('valid token verifies', verifyRs256(tok, [jwk])?.phone_number === '+442011112222');
+const p2 = b64u(Buffer.from(JSON.stringify({ phone_number: '+449999999999', aud: 'proj' })));
+t('payload swap rejected', verifyRs256(`${h}.${p2}.${sig}`, [jwk]) === null);
+t('unknown kid rejected', verifyRs256(tok, [{ ...jwk, kid: 'other' }]) === null);
+const other = generateKeyPairSync('rsa', { modulusLength: 2048 }).publicKey.export({ format: 'jwk' }) as { n: string; e: string };
+t('wrong key rejected', verifyRs256(tok, [{ ...jwk, n: other.n }]) === null);
+t('garbage rejected', verifyRs256('a.b.c', [jwk]) === null);
+if (fail) process.exit(1);

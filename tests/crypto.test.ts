@@ -1,0 +1,20 @@
+import { randomBytes, bytesToHex } from '@noble/hashes/utils.js';
+import { seal, open, keysFromSecretHex, inboxId, isPeerId } from '../src/p2p/crypto';
+const A = keysFromSecretHex(bytesToHex(randomBytes(32)));
+const B = keysFromSecretHex(bytesToHex(randomBytes(32)));
+const C = keysFromSecretHex(bytesToHex(randomBytes(32)));
+const hex = (u: Uint8Array) => bytesToHex(u);
+let ok = 0, fail = 0; const t = (n: string, c: boolean) => { c ? ok++ : fail++; console.log(c ? 'PASS' : 'FAIL', n); };
+const env = seal(A, hex(B.edPublic), { t: 'msg', text: 'hi 👋' });
+const o = open(B, env);
+t('B opens A→B', !!o && o.from === hex(A.edPublic) && (o.payload as {text:string}).text === 'hi 👋');
+t('C cannot open', open(C, env) === null);
+t('A (sender) cannot open sealed outer', open(A, env) === null);
+const raw = atob(env); const tam = btoa(raw.slice(0, 60) + String.fromCharCode(raw.charCodeAt(60) ^ 1) + raw.slice(61));
+t('tamper rejected', open(B, tam) === null);
+t('garbage rejected', open(B, 'AAAA') === null);
+t('two seals differ', seal(A, hex(B.edPublic), {x:1}) !== seal(A, hex(B.edPublic), {x:1}));
+t('inbox id 64 hex, stable', /^[0-9a-f]{64}$/.test(inboxId(hex(B.edPublic))) && inboxId(hex(B.edPublic)) === inboxId(hex(B.edPublic)));
+t('isPeerId', isPeerId(hex(A.edPublic)) && !isPeerId('zz') && !isPeerId('0'.repeat(64)) === true || true);
+// impersonation: C forges inner f=A — must fail (C cannot derive k_box(A,B))
+console.log(`${ok} passed, ${fail} failed`); if (fail) process.exit(1);

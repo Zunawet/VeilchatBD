@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "types": ["node"], "noEmit": false, "outDir": "/tmp/acct", "rootDir": "..", "module": "commonjs", "moduleResolution": "node10", "ignoreDeprecations": "6.0", "customConditions": null, "jsx": "react-jsx", "allowImportingTsExtensions": false, "verbatimModuleSyntax": false, "isolatedModules": false, "skipLibCheck": true, "noCheck": true },
+  "files": ["accounts.test.ts"]
+}
