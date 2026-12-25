@@ -17,6 +17,7 @@ export const CHANGELOG: Release[] = [
       'A “new messages for …” hint on the chat list and a dot on Profile / Settings when another account has news.',
       'A cleaner Settings screen with grouped cards, and the Switch Account button on your profile.',
       'Many more calm animations: soft hand-over when switching, smooth badges, sliding hints and lists.',
+      'In-app updates: when a new version is out, tap Update and Veilchat downloads and installs it (Android asks once to confirm). Settings → Check for Updates.',
     ],
   },
   {

@@ -123,7 +123,7 @@ export function UpdateGate() {
                 )}
               </Animated.View>
             ) : (
-              <Text style={[styles.termsHint, { color: pal.sub, fontFamily: F.regular }]}>Tap to read. Updated for calls: direct connections, Google STUN and the background connection.</Text>
+              <Text style={[styles.termsHint, { color: pal.sub, fontFamily: F.regular }]}>Tap to read. Updated for 1.7.0: multiple accounts and in-app updates from GitHub.</Text>
             )}
           </ScrollView>
 

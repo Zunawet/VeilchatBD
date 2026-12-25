@@ -1,4 +1,4 @@
-/** Real terms / privacy text for Veilchat (replaces the Figma lorem ipsum). Last updated 2026-11-26 (1.6.0 — calls). */
+/** Real terms / privacy text for Veilchat (replaces the Figma lorem ipsum). Last updated 2026-11-26 (1.7.0 — multiple accounts, in-app updates). */
 export const TERMS: string[] = [
   'These terms apply to the Veilchat app. By creating an account or using the app you agree to them. If you do not agree, do not use Veilchat.',
   '## 1. What Veilchat is',
@@ -15,6 +15,10 @@ export const TERMS: string[] = [
   'Calls connect your phone directly to the other people in the call. To find that connection the app uses public STUN servers run by Google, and the people you call can see your network (IP) address, as with any direct call. Do not record or share a call without the consent of everyone in it where the law requires it. Calls are not an emergency service — Veilchat cannot be used to reach emergency numbers.',
   '## 6a. Background connection',
   'If “Always ring” is on (Settings → Calls), the app keeps a connection open in the background so calls can ring, and shows a permanent notification while it does. This uses some battery and data. You can turn it off at any time.',
+  '## 6b. Multiple accounts',
+  'You can sign in to up to five accounts on one phone. Each account’s chats, keys and backup are kept separately. Only the open account is connected; the others are checked quietly for new messages and never ring or notify. Anyone who can unlock your phone can switch between the accounts signed in on it, so log out of accounts you share a phone with.',
+  '## 6c. App updates',
+  'Veilchat checks its public GitHub page (github.com/Zunawet/VeilchatBD) for new versions, which shares your network (IP) address with GitHub. Updates are downloaded only when you tap Update, and Android asks you to confirm before installing. Android only accepts an update signed by the same key as the installed app.',
   '## 7. No warranty',
   'Veilchat is provided “as is”, without warranties of any kind. Delivery can be delayed or fail when you or your contact are offline for a long time or when relays are unavailable.',
   '## 8. Liability',
@@ -45,6 +49,8 @@ export const PRIVACY: string[] = [
   'Your name, and your phone number if you add one, are sent only inside encrypted messages to the contacts you chat with. Gender, birthday and your profile photo stay on your device and in your encrypted backup.',
   '## On your device',
   'Chats, contacts, settings and your PIN (stored only as a salted hash) are kept in the app’s local storage. Face and fingerprint checks are done by your phone’s operating system; Veilchat never receives biometric data.',
+  '## Updates',
+  'To look for a new version the app asks GitHub (api.github.com / github.com) for the latest Veilchat release, about once every six hours. GitHub sees your IP address and that you use Veilchat; nothing else about you or your chats is sent.',
   '## What we do not do',
   'No ads, no analytics, no tracking, no selling of data. We run no message server. Relays can see metadata such as when a message is sent, its size, its random-looking recipient tag and the network address it came from.',
   '## Your choices',
