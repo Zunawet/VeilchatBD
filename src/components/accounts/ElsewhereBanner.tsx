@@ -3,6 +3,7 @@
  * messages waiting (from the quiet background check). Tap = switch to that account instantly.
  * Slides open / closed with the list (Collapse) — never pops.
  */
+import { useState } from 'react';
 import { StyleSheet, Text as RNText, View } from 'react-native';
 
 import { openAccount } from '@/accounts/actions';
@@ -36,6 +37,18 @@ function useBusiest(): { top: AccountEntry | null; total: number; accounts: numb
   return { top, total, accounts };
 }
 
+/** keep the last non-empty value so the banner can slide closed instead of vanishing */
+function useLast<T extends { top: AccountEntry | null; total: number; accounts: number }>(
+  v: T,
+): T & { open: boolean } {
+  const [last, setLast] = useState(v);
+  // React's "adjust state while rendering" pattern; field compare so it settles in one pass
+  if (v.top && (v.top !== last.top || v.total !== last.total || v.accounts !== last.accounts)) {
+    setLast(v);
+  }
+  return { ...(v.top ? v : last), open: !!v.top };
+}
+
 const textFor = (top: AccountEntry, total: number, accounts: number) => {
   const who = (top.name || top.email).split(' ')[0];
   return accounts > 1 ? `${total} new messages in your other accounts` : `${total} new ${total === 1 ? 'message' : 'messages'} for ${who}`;
@@ -44,9 +57,9 @@ const textFor = (top: AccountEntry, total: number, accounts: number) => {
 /** Veilchat look: soft card at the top of the chat list */
 export function ElsewhereBanner() {
   const { colors } = useTheme();
-  const { top, total, accounts } = useBusiest();
+  const { top, total, accounts, open } = useLast(useBusiest());
   return (
-    <Collapse open={!!top}>
+    <Collapse open={open}>
       {top ? (
         <View style={styles.wrap}>
           <Pressable accessibilityLabel={`${textFor(top, total, accounts)}. Switch to ${top.name || top.email}`} feedback="row" haptic onPress={() => void openAccount(top)} style={[styles.card, { backgroundColor: colors.softButtonBg }]} testID="elsewhere-banner">
@@ -72,9 +85,9 @@ export function ElsewhereBanner() {
 /** Veilgram look: a plain list cell above the chats */
 export function WgElsewhereRow() {
   const c = useWg();
-  const { top, total, accounts } = useBusiest();
+  const { top, total, accounts, open } = useLast(useBusiest());
   return (
-    <Collapse open={!!top}>
+    <Collapse open={open}>
       {top ? (
         <Tap accessibilityLabel={`${textFor(top, total, accounts)}. Switch to ${top.name || top.email}`} onPress={() => void openAccount(top)} highlight={c.cellPressed} style={[styles.wgRow, { backgroundColor: c.list, borderBottomColor: c.sep }]} testID="wg-elsewhere">
           <WgAvatar id={top.publicKey || top.email} name={top.name || top.email} size={28} uri={top.avatar} />
