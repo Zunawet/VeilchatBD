@@ -92,6 +92,14 @@ export default function MoreScreen() {
             ) : null}
           </View>
           <SettingRow i={4} icon="Outline_Moon" label="Dark Mode" toggle={{ value: scheme === 'dark', onChange: (v) => s.setThemeOverride(v ? 'dark' : 'light') }} />
+          <SettingRow i={5}
+            icon="Outline_Layers"
+            label="Animations"
+            hint="Smooth transitions and small animations. They stay on even if your phone’s animations are off."
+            toggle={{ value: s.animations, onChange: (v) => s.set('animations', v) }}
+            onPress={() => s.set('animations', !s.animations)}
+            chevron={false}
+          />
           <SettingRow i={5} icon="Outline_VolumeLoud" label="Mute Notification" toggle={{ value: s.muteAll, onChange: (v) => s.set('muteAll', v) }} />
           <SettingRow i={6} icon="Outline_Bell" label="Custom Notification" onPress={() => router.push('/notifications')} />
           <SettingRow i={7} icon="Outline_Phone" label="Calls" hint="Call history and the Always ring setting" onPress={() => router.push('/calls')} />

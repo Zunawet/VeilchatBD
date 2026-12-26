@@ -1,7 +1,9 @@
 import { memo, useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import Animated, { Easing, cancelAnimation, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import Animated, { Easing, cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+
+import { useReduceMotion } from '@/motion/config';
 
 import { TypingDots } from '@/components/motion/TypingDots';
 import { Bump, Rise, Swap } from '@/motion/kit';
@@ -109,7 +111,7 @@ const RING = 3;
 /** slowly turning gradient ring around the avatar of a chat with unread messages */
 function UnreadRing() {
   const { colors } = useTheme();
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const a = useSharedValue(0);
   useEffect(() => {
     if (reduce) return;

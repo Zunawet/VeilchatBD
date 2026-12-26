@@ -1,7 +1,9 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { memo, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { Easing, cancelAnimation, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import Animated, { Easing, cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+
+import { useReduceMotion } from '@/motion/config';
 import Svg, { Defs, G, Path, Pattern, Rect } from 'react-native-svg';
 
 import { useTheme } from '@/theme/ThemeProvider';
@@ -14,7 +16,7 @@ import { wallpaper as W } from '@/theme/wallpaper';
  */
 function ChatWallpaperImpl() {
   const { scheme } = useTheme();
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const [size, setSize] = useState({ w: 0, h: 0 });
   const p = useSharedValue(0);
   const look = W[scheme];

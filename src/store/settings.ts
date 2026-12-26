@@ -37,6 +37,9 @@ type SettingsState = {
   showOnline: boolean;
   /** Calls: always-on background connection (permanent notification) so calls ring with the app closed */
   bgCalls: boolean;
+  /** in-app animations. On by default even when the phone's own animations are off (many emulators and
+   *  battery savers set Android's animation scale to 0, which would otherwise freeze every animation) */
+  animations: boolean;
   /** update pop-up: last app version whose release notes + Terms were accepted ('' = never) */
   acceptedVersion: string;
   setAcceptedVersion: (v: string) => void;
@@ -60,7 +63,7 @@ export type AppMode = 'wechat' | 'wegram';
 export type Language = 'English';
 export const LANGUAGES: Language[] = ['English'];
 export type NotifPrefs = { messages: boolean; groups: boolean; preview: boolean; sound: boolean; vibrate: boolean };
-type PatchableKey = 'muteAll' | 'hideHistory' | 'showOnline' | 'bgCalls';
+type PatchableKey = 'muteAll' | 'hideHistory' | 'showOnline' | 'bgCalls' | 'animations';
 
 export const useSettings = create<SettingsState>()(
   persist(
@@ -85,6 +88,7 @@ export const useSettings = create<SettingsState>()(
       hideHistory: false,
       showOnline: true,
       bgCalls: true,
+      animations: true,
       acceptedVersion: '',
       setAcceptedVersion: (acceptedVersion) => set({ acceptedVersion }),
       security: { enabled: false, pin: false, face: false, fingerprint: false },

@@ -24,6 +24,7 @@ import { UpdateNotice } from '@/components/UpdateNotice';
 import { useUpdateChecker } from '@/update/useUpdateChecker';
 import { installWebFocusReset } from '@/web/focusReset';
 import { ScreenEnter, type EnterKind } from '@/components/motion/ScreenEnter';
+import { MotionConfig, useReduceMotion, useSystemMotionOff } from '@/motion/config';
 
 SplashScreen.preventAutoHideAsync();
 installWebFocusReset();
@@ -72,6 +73,9 @@ function ThemedStack() {
   useBackupScheduler();
   useAccountsKeeper();
   useUpdateChecker();
+  // phone animations off but Veilchat's on → Android would cut between screens, so our own enter stands in
+  const reduce = useReduceMotion();
+  const jsEnter = useSystemMotionOff() && !reduce;
   return (
     <>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
@@ -80,11 +84,11 @@ function ThemedStack() {
           screenOptions={({ route }) => ({
             headerShown: false,
             contentStyle: { backgroundColor: colors.bg },
-            animation: (TRANSITIONS[route.name] ?? DEFAULT_TRANSITION).native,
+            animation: jsEnter || reduce ? 'none' : (TRANSITIONS[route.name] ?? DEFAULT_TRANSITION).native,
             gestureEnabled: true,
             animationMatchesGesture: true,
           })}
-          screenLayout={({ route, children }) => <ScreenEnter kind={(TRANSITIONS[route.name] ?? DEFAULT_TRANSITION).web}>{children}</ScreenEnter>}
+          screenLayout={({ route, children }) => <ScreenEnter kind={reduce ? 'none' : (TRANSITIONS[route.name] ?? DEFAULT_TRANSITION).web} force={jsEnter}>{children}</ScreenEnter>}
         />
         <UpdateNotice />
         <UpdateGate />
@@ -144,6 +148,7 @@ export default function RootLayout() {
   if (!loaded) return null;
   return (
     <GestureHandlerRootView style={layoutStyles.fill}>
+      <MotionConfig />
       <SafeAreaProvider>
         <ThemeProvider>
           <ThemedStack />

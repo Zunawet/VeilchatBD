@@ -2,7 +2,7 @@
   "expo": {
     "name": "Veilchat",
     "slug": "veilchat",
-    "version": "1.7.0",
+    "version": "1.7.1",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": [
@@ -21,7 +21,7 @@
       "predictiveBackGestureEnabled": false,
       "package": "com.veilchat.app",
       "googleServicesFile": "./google-services.json",
-      "versionCode": 24,
+      "versionCode": 25,
       "permissions": [
         "android.permission.CAMERA",
         "android.permission.RECORD_AUDIO",

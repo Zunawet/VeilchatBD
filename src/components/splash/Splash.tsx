@@ -1,7 +1,9 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSequence, withTiming } from 'react-native-reanimated';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSequence, withTiming } from 'react-native-reanimated';
+
+import { useReduceMotion } from '@/motion/config';
 import Svg, { Path } from 'react-native-svg';
 
 import { BACK_COLORS, BACK_VISIBLE, BackBubble, FRONT_BODY, FrontBubble, MARK } from '@/components/splash/LogoMark';
@@ -14,7 +16,7 @@ const D = S.dots;
 
 /** fade in + small rise, once */
 function Rise({ delay = 0, children }: { delay?: number; children: React.ReactNode }) {
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const p = useSharedValue(0);
   useEffect(() => {
     p.set(withDelay(delay, withTiming(1, { duration: S.in, easing: ease })));
@@ -27,7 +29,7 @@ function Rise({ delay = 0, children }: { delay?: number; children: React.ReactNo
 
 /** one dot of a typing indicator: appears, does a single wave, then (optionally) fades */
 function Dot({ i, size, color, appearAt, waveAt, outAt }: { i: number; size: number; color: string; appearAt: number; waveAt: number; outAt?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const p = useSharedValue(0);
   const y = useSharedValue(0);
   const o = useSharedValue(0);
@@ -73,7 +75,7 @@ function Tick() {
 /** The mark (already on screen from the native splash): someone types in the front bubble, the back
  *  bubble ticks "delivered", the mark lifts and the name is typed out under it. */
 export function LogoStage() {
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const lift = useSharedValue(0);
   useEffect(() => {
     lift.set(withDelay(S.liftAt, withTiming(1, { duration: S.move, easing: ease })));
@@ -106,7 +108,7 @@ export function LogoStage() {
 /** text typed one letter at a time behind a caret; the full word reserves its space so nothing shifts */
 function Typewriter({ text, at }: { text: string; at: number }) {
   const { colors } = useTheme();
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const [n, setN] = useState(reduce ? text.length : 0);
   const caret = useSharedValue(0);
   useEffect(() => {
@@ -191,7 +193,7 @@ export function CreditStage() {
 /** "Welcome back", then the name is wiped in left → right */
 export function WelcomeStage({ name }: { name?: string }) {
   const { colors } = useTheme();
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const w = useSharedValue(reduce ? 1 : 0);
   useEffect(() => {
     if (!reduce) w.set(withDelay(S.wipe.at, withTiming(1, { duration: S.wipe.dur, easing: ease })));

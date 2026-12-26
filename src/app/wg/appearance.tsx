@@ -8,7 +8,7 @@ import { useSettings } from '@/store/settings';
 import { WgIcon } from '@/wegram/Icon';
 import { EASE_OUT, useThemeFade } from '@/wegram/motion';
 import { useWegram, type WgAccent } from '@/wegram/store';
-import { F, TEXT_SIZES, WG_ACCENTS, useWg } from '@/wegram/theme';
+import { F, TEXT_SIZES, TILE, WG_ACCENTS, useWg } from '@/wegram/theme';
 import { HAIR, NavBar, Row, Screen, Section, Tap } from '@/wegram/ui';
 import { WgWallpaper } from '@/wegram/Wallpaper';
 
@@ -22,6 +22,8 @@ export default function WegramAppearance() {
   const c = useWg();
   const override = useSettings((s) => s.themeOverride);
   const setOverride = useSettings((s) => s.setThemeOverride);
+  const animations = useSettings((s) => s.animations);
+  const setPref = useSettings((s) => s.set);
   const accent = useWegram((s) => s.accent);
   const setAccent = useWegram((s) => s.setAccent);
   const textSize = useWegram((s) => s.textSize);
@@ -108,6 +110,9 @@ export default function WegramAppearance() {
 
         <Section i={2} header="Night mode" footer="System follows your phone’s light / dark setting.">
           <Row label="Follow System" toggle={{ value: override === null, onChange: (v) => setTheme(v ? null : c.scheme) }} last />
+        </Section>
+        <Section i={3} header="Motion" footer="Smooth transitions and small animations. They stay on even if your phone’s animations are off.">
+          <Row label="Animations" tile={{ name: 'bolt', color: TILE.orange }} toggle={{ value: animations, onChange: (v) => setPref('animations', v) }} onPress={() => setPref('animations', !animations)} last testID="wg-animations" />
         </Section>
       </ScrollView>
       {fade.node}

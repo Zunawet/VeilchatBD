@@ -6,6 +6,15 @@ export type Release = { version: string; date: string; title: string; items: str
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.7.1',
+    date: '2026-11-26',
+    title: 'Animations on every phone',
+    items: [
+      'Animations now play on every phone, including emulators and phones with Android’s animations turned off — screens, lists, badges and the splash.',
+      'New: Settings → Animations (Veilchat) or Appearance → Animations (Veilgram) to turn them off if you prefer a still interface.',
+    ],
+  },
+  {
     version: '1.7.0',
     date: '2026-11-26',
     title: 'Multiple accounts',
